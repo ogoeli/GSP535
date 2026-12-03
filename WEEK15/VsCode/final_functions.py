@@ -14,7 +14,7 @@ arcpy.env.workspace = ws
 def FieldExists(fcname, fieldname):
     fieldlist = arcpy.ListFields(fcname) # call ListFields() returns a list of Field objects from the fcname shapefile
     for field in fieldlist: #start of the for loop
-        if field.name == fieldname:
+        if field.name == fieldname: #iterate over the field names
             return True #print statement
     else:
         return False
@@ -27,11 +27,11 @@ def FieldExists(fcname, fieldname):
 #function to count buildings
 def CountBuildings(bldgfc, bldgcode, boxfc):    
     # Make a layer from the feature class
-    sqlExp = f"UseCode = {bldgcode}"
-    newfc =  arcpy.management.MakeFeatureLayer(bldgfc, f"FireBuildingsLyr_{bldgcode}", sqlExp)
-    # select parcels that intersect the well path buffer
+    sqlExp = f"UseCode = {bldgcode}" #sql experssion to check the building code
+    newfc =  arcpy.management.MakeFeatureLayer(bldgfc, f"FireBuildingsLyr_{bldgcode}", sqlExp) #make a layer using the building code
+    # select fc that have center in 
     parcels_selected = arcpy.management.SelectLayerByLocation(newfc, 'HAVE_THEIR_CENTER_IN', boxfc)
-    result = arcpy.management.GetCount(parcels_selected)
+    result = arcpy.management.GetCount(parcels_selected) #get the count of fc
     count = int(result[0])
     return count
 
