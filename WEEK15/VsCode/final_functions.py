@@ -51,14 +51,24 @@ def WriteBuildingCount(fcname, fieldname, count):
 
 # ValidateInputs function which must check the following and return a Boolean value True or False:
 def ValidateInputs(boxnumber, buildingcode):
+# Convert inputs to integers
+    try:
+        boxnumber = int(boxnumber)
+        buildingcode = int(buildingcode)
+#if not, value error
+    except ValueError:
+        return False
+# Check that fire box number is between 0 and 43
     if not isinstance(boxnumber, int):
         return False    
     if not (0 <= boxnumber <= 43):
             return False
     if not isinstance(buildingcode, int):
-        return False    
+        return False
+# Check that building code is between 1 and 8
     if not (1 <= buildingcode <= 8):
             return False
+# Check whether the fire box feature class exists
     if arcpy.Exists(f'FireBoxMap_{boxnumber}'):
         return True
     else:
