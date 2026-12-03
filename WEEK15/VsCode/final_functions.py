@@ -28,7 +28,7 @@ print(x)
 def CountBuildings(bldgfc, bldgcode, boxfc):    
     # Make a layer from the feature class
     sqlExp = f"UseCode = {bldgcode}"
-    newfc =  arcpy.management.MakeFeatureLayer(bldgfc, "FireBuildingsLyr", sqlExp)
+    newfc =  arcpy.management.MakeFeatureLayer(bldgfc, f"FireBuildingsLyr_{bldgcode}", sqlExp)
     # select parcels that intersect the well path buffer
     parcels_selected = arcpy.management.SelectLayerByLocation(newfc, 'HAVE_THEIR_CENTER_IN', boxfc)
     result = arcpy.management.GetCount(parcels_selected)
@@ -49,7 +49,7 @@ def WriteBuildingCount(fcname, fieldname, count):
 b = WriteBuildingCount('FireBoxMap_0', 'MFCount', a) #a is result from the count building function
 print(b)
 
-# function must check the following and return a Boolean value True or False:
+# ValidateInputs function which must check the following and return a Boolean value True or False:
 def ValidateInputs(boxnumber, buildingcode):
     if not isinstance(boxnumber, int):
         return False    
@@ -64,5 +64,26 @@ def ValidateInputs(boxnumber, buildingcode):
     else:
         return False
 
-    
+#function to get field name
+def GetFieldName(buildingcode):
+    bldinput = {1: 'SFCount',
+               2: 'MFCount',
+               3: 'ComCount',
+               4: 'IndCount',
+               5: 'CityCount',
+               6: 'ShedCount',
+               7: 'SchCount',
+               8: 'ChurCount'}
+    return bldinput[buildingcode]
 
+#function to get building type
+def GetBuildingType(buildingcode):
+    bldinput = {1: 'Single family',
+               2: 'Multi-family',
+               3: 'Commercial',
+               4: 'Industrial',
+               5: 'City Property',
+               6: 'Storage Sheds',
+               7: 'Schools',
+               8: 'Church'}
+    return bldinput[buildingcode]
