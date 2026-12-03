@@ -19,9 +19,9 @@ def FieldExists(fcname, fieldname):
     else:
         return False
 
-#use the function
-x = FieldExists('BldgFootprints', 'UseCode')
-print(x)
+#use the FieldExists function
+#x = FieldExists('BldgFootprints', 'UseCode')
+#print(x)
 
 
 #function to count buildings
@@ -35,19 +35,19 @@ def CountBuildings(bldgfc, bldgcode, boxfc):
     count = int(result[0])
     return count
 
-#use the function
-a = CountBuildings('BldgFootprints', 1, 'FireBoxMap_0')
-print(a)
+#use the CountBuildings function
+#a = CountBuildings('BldgFootprints', 1, 'FireBoxMap_0')
+#print(a)
 
 #write the fucntion to write building count
 def WriteBuildingCount(fcname, fieldname, count):
-    with arcpy.da.UpdateCursor(fcname, fieldname) as cursor:
-        for row in cursor:
-            row[0] = count
-            cursor.updateRow(row)
-#use the function
-b = WriteBuildingCount('FireBoxMap_0', 'MFCount', a) #a is result from the count building function
-print(b)
+    with arcpy.da.UpdateCursor(fcname, fieldname) as cursor: #use of an update cursor to update an existing field's value.
+        for row in cursor: #for each row in the fc
+            row[0] = count #assign it the value of the CountBuildings()
+            cursor.updateRow(row) #update the fc with the count dervied into the created field
+#use the WriteBuildingCount function
+#b = WriteBuildingCount('FireBoxMap_0', 'MFCount', a) #a is result from the count building function
+#print(b)
 
 # ValidateInputs function which must check the following and return a Boolean value True or False:
 def ValidateInputs(boxnumber, buildingcode):
